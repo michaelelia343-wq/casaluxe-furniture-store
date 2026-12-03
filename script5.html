@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore Showcases & Drawer Units at CasaLuxe. Browse products and enquire directly on WhatsApp.">
+  <meta name="theme-color" content="#f7f4ee">
+  <title>Showcases & Drawer Units | CasaLuxe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styl.css">
+</head>
+<body>
+  <div class="announcement-bar">Thoughtfully made furniture. A more beautiful everyday.</div>
+  <header class="site-header">
+    <a class="brand" href="homepage.html" aria-label="CasaLuxe home"><span class="brand-mark">C</span><span>Casa<span class="brand-light">Luxe</span></span></a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="homepage.html">Home</a><a href="script1.html">Tables</a><a href="script2.html">Wardrobes</a><a href="script3.html">Kitchen</a><a href="script4.html">Beds & Sofas</a><a href="script5.html">Storage</a>
+    </nav>
+    <a class="header-contact" href="https://wa.me/255767878160" target="_blank" rel="noopener">Let’s talk <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main class="catalog-main" data-category="showcases-drawers" data-title="Showcases & Drawer Units">
+    <section class="catalog-intro section-wrap">
+      <a class="back-link" href="homepage.html">← Back to home</a>
+      <p class="eyebrow">THE CASA LUXE COLLECTION</p>
+      <h1>Beautifully in its place.</h1>
+      <p>Give your favourite things a place to shine.</p>
+    </section>
+    <section class="catalog-section section-wrap">
+      <div class="catalog-toolbar"><div><span class="eyebrow">CURATED FOR YOUR HOME</span><h2>Showcases & Drawer Units</h2></div><p id="productCount">Loading products…</p></div>
+      <div id="catalogStatus" class="status-message" role="status">Loading the collection…</div>
+      <div id="productGrid" class="product-grid" aria-live="polite"></div>
+    </section>
+    <section class="catalog-help section-wrap"><div><p class="eyebrow">NEED A LITTLE HELP?</p><h2>Let’s find the right piece.</h2><p>Message us to ask about sizes, materials, availability or custom options.</p></div><a class="button button-dark" href="https://wa.me/255767878160" target="_blank" rel="noopener">Contact us on WhatsApp ↗</a></section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand brand-footer" href="homepage.html"><span class="brand-mark">C</span><span>Casa<span class="brand-light">Luxe</span></span></a>
+    <p>Furniture for the way you live.</p>
+    <div class="footer-links"><a href="tel:+255767878160">+255 623 073 913</a><a href="https://wa.me/255767878160" target="_blank" rel="noopener">WhatsApp</a><a href="admin.html">Administrator</a></div>
+    <small>© <span id="year"></span> CasaLuxe. All rights reserved.</small>
+  </footer>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  <script type="module" src="site-links.js"></script>
+  <script type="module" src="catalog.js"></script>
+</body>
+</html>

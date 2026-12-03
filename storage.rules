@@ -1,0 +1,18 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Replace REPLACE_WITH_ADMIN_UID with the administrator's Firebase Auth UID.
+    match /product-images/{userId}/{fileName} {
+      allow read: if true;
+      allow create, update: if request.auth != null
+        && request.auth.uid == "REPLACE_WITH_ADMIN_UID"
+        && request.auth.uid == userId
+        && request.resource != null
+        && request.resource.size < 5 * 1024 * 1024
+        && request.resource.contentType.matches('image/.*');
+      allow delete: if request.auth != null
+        && request.auth.uid == "REPLACE_WITH_ADMIN_UID"
+        && request.auth.uid == userId;
+    }
+  }
+}

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f4ee">
+  <title>Administrator | CasaLuxe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styl.css">
+  <script
+  src="https://upload-widget.cloudinary.com/latest/global/all.js"
+  type="text/javascript">
+</script>
+</head>
+<body class="admin-body">
+  <div class="announcement-bar">CasaLuxe store management</div>
+  <header class="site-header admin-header">
+    <a class="brand" href="homepage.html"><span class="brand-mark">C</span><span>Casa<span class="brand-light">Luxe</span></span></a>
+    <a class="header-contact" href="homepage.html">View website ↗</a>
+  </header>
+
+  <main class="admin-main section-wrap">
+    <section id="loginPanel" class="login-panel">
+      <a class="back-link" href="homepage.html">← Back to store</a>
+      <p class="eyebrow">PRIVATE STORE ACCESS</p>
+      <h1>Welcome back.</h1>
+      <p class="login-intro">Sign in with the administrator email and password created in Firebase.</p>
+      <div id="loginMessage" class="form-message" role="status"></div>
+      <form id="loginForm" class="admin-form login-form">
+        <label for="adminEmail">Email address</label>
+        <input id="adminEmail" type="email" autocomplete="username" placeholder="owner@example.com" required>
+        <label for="adminPassword">Password</label>
+        <input id="adminPassword" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+        <button id="loginButton" class="button button-dark form-submit" type="submit">Sign in <span aria-hidden="true">→</span></button>
+      </form>
+      <p class="login-footnote">Administrator accounts are created by the owner in Firebase. There is no public sign-up form.</p>
+    </section>
+
+    <section id="dashboard" class="dashboard" hidden>
+      <div class="dashboard-heading">
+        <div><p class="eyebrow">STORE MANAGEMENT</p><h1>Your products.</h1><p class="dashboard-subtitle">Add furniture, update prices, change photos or remove products from the public catalogue.</p></div>
+        <button id="logoutButton" class="button button-outline" type="button">Sign out</button>
+      </div>
+      <div id="adminMessage" class="form-message" role="status"></div>
+      <div class="admin-layout">
+        <section class="admin-form-panel">
+          <div class="panel-heading"><span class="eyebrow">PRODUCT DETAILS</span><h2 id="formTitle">Add a product</h2></div>
+          <form id="productForm" class="admin-form">
+            <input id="productId" type="hidden">
+            <label for="productName">Product name</label>
+            <input id="productName" type="text" maxlength="90" placeholder="e.g. Modern oak dining table" required>
+
+            <label for="productCategory">Category</label>
+            <select id="productCategory" required>
+              <option value="tables">Tables</option>
+              <option value="shelves-wardrobes">Shelves & Wardrobes</option>
+              <option value="kitchen-cabinets">Kitchen Cabinets</option>
+              <option value="beds-sofas">Beds & Sofa Sets</option>
+              <option value="showcases-drawers">Showcases & Drawer Units</option>
+            </select>
+
+            <div class="form-row">
+              <div><label for="productPrice">Price</label><input id="productPrice" type="number" min="0" step="0.01" placeholder="0.00" required></div>
+              <div><label for="productCurrency">Currency</label><select id="productCurrency"><option value="USD">USD ($)</option><option value="TZS">TZS</option></select></div>
+            </div>
+
+            <label for="productDescription">Description <span class="optional-label">Optional</span></label>
+            <textarea id="productDescription" rows="4" maxlength="500" placeholder="Add material, dimensions, colour or other useful details."></textarea>
+<label for="productImageUrl">
+  Product image
+  <span id="imageRequirement" class="optional-label">Required</span>
+</label>
+
+<!-- Stores the URL returned by Cloudinary -->
+<input
+  id="productImageUrl"
+  type="url"
+  hidden
+>
+
+<button
+  id="uploadImageButton"
+  class="button button-outline"
+  type="button"
+>
+  ↑ Upload product image
+</button>
+
+<p class="field-hint">
+  Choose a furniture photograph from your device.
+</p>
+
+<img
+  id="imagePreview"
+  class="image-preview"
+  alt="Product preview"
+  hidden
+>
+            <div class="form-actions"><button id="saveProductButton" class="button button-dark form-submit" type="submit">Save product <span aria-hidden="true">→</span></button><button id="cancelEditButton" class="button button-outline" type="button" hidden>Cancel edit</button></div>
+          </form>
+        </section>
+
+        <section class="product-manager-panel">
+          <div class="panel-heading product-manager-heading"><div><span class="eyebrow">YOUR CATALOGUE</span><h2>Manage products</h2></div><span id="adminProductCount" class="admin-count">0 items</span></div>
+          <div id="adminProductList" class="admin-product-list"><p class="empty-admin-list">Your products will appear here.</p></div>
+        </section>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer admin-footer"><a class="brand brand-footer" href="homepage.html"><span class="brand-mark">C</span><span>Casa<span class="brand-light">Luxe</span></span></a><small>Administrator area · CasaLuxe</small></footer>
+  <script type="module" src="admin.js"></script>
+</body>
+</html>
